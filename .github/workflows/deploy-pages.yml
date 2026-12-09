@@ -27,10 +27,9 @@ jobs:
       - run: npm run build:gh-pages
         env:
           GITHUB_PAGES: "true"
-          # Project Pages until DNS for metma.net points to GitHub.
-          # Then set BASE_PATH="" and SITE_URL=https://metma.net
-          NEXT_PUBLIC_BASE_PATH: "/metma-net"
-          NEXT_PUBLIC_SITE_URL: "https://ademtsranchaliev.github.io/metma-net"
+          # Custom domain is served at the root. A /metma-net prefix 404s CSS and JS.
+          NEXT_PUBLIC_BASE_PATH: ""
+          NEXT_PUBLIC_SITE_URL: "https://metma.net"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

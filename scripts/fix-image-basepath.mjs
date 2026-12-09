@@ -6,10 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const BASE = (process.env.NEXT_PUBLIC_BASE_PATH || "/mehanizmi").replace(
-  /\/$/,
-  "",
-);
+const rawBase = process.env.NEXT_PUBLIC_BASE_PATH;
+const BASE = (rawBase == null ? "" : rawBase).replace(/\/$/, "");
 const outDir = path.join(process.cwd(), "out");
 const PROTECT = "\0CFMEDIA\0";
 
